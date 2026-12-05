@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Material Comercial · Portada Blanca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --morado:#5F339A; --turquesa:#6ACDC9; --azul:#183450;
+  --fondo:#F5F6FA; --borde:#E2E5EE; --gris:#6B7385; --blanco:#fff;
+  --wa:#25D366;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Figtree',Arial,sans-serif;background:var(--fondo);color:var(--azul);min-height:100vh}
+button{font-family:inherit;cursor:pointer}
+header{background:var(--azul);color:#fff;padding:18px 28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px rgba(0,0,0,.15)}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-b{width:42px;height:42px;border-radius:12px;background:var(--morado);display:grid;place-items:center;font-weight:800;font-size:22px;border:2px solid var(--turquesa)}
+.logo h1{font-size:18px;font-weight:700;line-height:1.1}
+.logo small{display:block;font-size:12px;font-weight:500;color:var(--turquesa)}
+.search{flex:1;min-width:220px;max-width:460px;margin-left:auto;position:relative}
+.search input{width:100%;padding:11px 14px 11px 38px;border-radius:12px;border:none;font:inherit;font-size:14px;background:rgba(255,255,255,.12);color:#fff;outline:none}
+.search input::placeholder{color:rgba(255,255,255,.6)}
+.search input:focus{background:rgba(255,255,255,.2)}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.7}
+.hbtn{background:rgba(255,255,255,.12);color:#fff;border:none;padding:10px 14px;border-radius:12px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
+.hbtn:hover{background:rgba(255,255,255,.22)}
+.toolbar{padding:18px 28px 6px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tab{border:2px solid var(--borde);background:#fff;color:var(--azul);padding:9px 16px;border-radius:999px;font-size:14px;font-weight:600}
+.tab.on{background:var(--morado);border-color:var(--morado);color:#fff}
+.chip{border:1px solid var(--borde);background:#fff;color:var(--gris);padding:6px 13px;border-radius:999px;font-size:13px;font-weight:600}
+.chip.on{background:var(--azul);border-color:var(--azul);color:#fff}
+.chip .n{opacity:.65;font-weight:500;margin-left:4px}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--gris);margin-right:4px}
+.tg{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--gris);margin-left:auto;cursor:pointer;user-select:none}
+main{padding:10px 28px 120px}
+.sec-title{font-size:15px;font-weight:700;margin:22px 0 12px;display:flex;align-items:center;gap:10px}
+.sec-title .pill{font-size:12px;background:#fff;border:1px solid var(--borde);padding:2px 10px;border-radius:999px;color:var(--gris);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:#fff;border-radius:16px;overflow:hidden;border:2px solid transparent;box-shadow:0 1px 4px rgba(24,52,80,.07);display:flex;flex-direction:column;transition:box-shadow .15s,border-color .15s}
+.card:hover{box-shadow:0 6px 20px rgba(24,52,80,.12)}
+.card.sel{border-color:var(--morado)}
+.thumb{position:relative;aspect-ratio:16/10;background:#EEF0F6;cursor:zoom-in;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .ico{position:absolute;inset:0;display:grid;place-items:center;font-size:44px;font-weight:800;color:var(--morado);opacity:.85}
+.thumb .ico span{font-size:13px;background:var(--morado);color:#fff;padding:4px 10px;border-radius:8px;letter-spacing:.04em}
+.play{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.play div{width:46px;height:46px;border-radius:50%;background:rgba(24,52,80,.75);display:grid;place-items:center}
+.ck{position:absolute;top:10px;left:10px;width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.95);border:2px solid var(--borde);display:grid;place-items:center;cursor:pointer;z-index:2}
+.card.sel .ck{background:var(--morado);border-color:var(--morado)}
+.badge{position:absolute;top:10px;right:10px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--azul);color:#fff}
+.badge.int{background:#C2410C}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px;flex:1}
+.name{font-size:14px;font-weight:600;line-height:1.3;word-break:break-word}
+.meta{font-size:12px;color:var(--gris);margin-top:2px}
+.acts{display:grid;grid-template-columns:1fr auto auto auto;gap:6px;margin-top:auto}
+.btn{border:none;border-radius:10px;padding:9px 8px;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-wa:hover{filter:brightness(.95)}
+.btn-ic{background:#EEF0F6;color:var(--azul);width:38px}
+.btn-ic:hover{background:var(--turquesa)}
+.empty{text-align:center;color:var(--gris);padding:60px 20px;font-size:15px}
+/* barra selección */
+.selbar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(140%);background:var(--azul);color:#fff;border-radius:16px;padding:12px 14px 12px 20px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .2s;z-index:30}
+.selbar.show{transform:translateX(-50%) translateY(0)}
+.selbar b{font-size:15px}
+.selbar .btn{padding:10px 14px}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(10,20,35,.75);display:none;align-items:center;justify-content:center;z-index:50;padding:24px}
+.modal.show{display:flex}
+.mbox{background:#fff;border-radius:18px;width:min(1000px,100%);max-height:92vh;display:flex;flex-direction:column;overflow:hidden}
+.mhead{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--borde)}
+.mhead h3{font-size:16px;flex:1;word-break:break-word}
+.mclose{background:#EEF0F6;border:none;width:34px;height:34px;border-radius:10px;font-size:18px}
+.mframe{flex:1;min-height:60vh;background:#111}
+.mframe iframe{width:100%;height:100%;min-height:60vh;border:0;display:block}
+.mfoot{padding:12px 18px;display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--borde)}
+.mfoot .btn{padding:10px 14px}
+.set{padding:18px 22px;display:flex;flex-direction:column;gap:16px;overflow:auto}
+.set label{font-size:13px;font-weight:700;display:block;margin-bottom:6px}
+.set p.h{font-size:12px;color:var(--gris);margin-top:4px;line-height:1.45}
+.set textarea,.set input[type=text],.set input[type=tel]{width:100%;border:1px solid var(--borde);border-radius:10px;padding:10px 12px;font:inherit;font-size:14px;color:var(--azul)}
+.set textarea{min-height:90px;resize:vertical}
+.radio{display:flex;gap:8px}
+.radio button{flex:1;border:2px solid var(--borde);background:#fff;border-radius:10px;padding:10px;font-weight:600;font-size:13px;color:var(--azul)}
+.radio button.on{border-color:var(--morado);background:#F3EEFA}
+.toast{position:fixed;top:84px;left:50%;transform:translateX(-50%) translateY(-20px);opacity:0;background:var(--azul);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:600;transition:all .2s;z-index:60;max-width:90vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.err{background:#B42318}
+.phone{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--borde);border-radius:999px;padding:4px 6px 4px 12px}
+.phone input{border:none;outline:none;font:inherit;font-size:13px;width:150px;color:var(--azul)}
+.phone span{font-size:12px;color:var(--gris);font-weight:600}
+.phone button{border:none;background:none;color:var(--gris);font-size:16px;padding:0 4px}
+.status{font-size:12px;color:var(--gris)}
+footer{text-align:center;font-size:12px;color:var(--gris);padding:10px 0 30px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-b">B</div>
+    <div><h1>Material Comercial</h1><small>Portada Blanca · para asesores</small></div>
+  </div>
+  <div class="search">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Buscar: render, avance, plano, partida…">
+  </div>
+  <button class="hbtn" id="btnRefresh" title="Volver a leer la carpeta de Drive">⟳ Actualizar</button>
+  <button class="hbtn" id="btnSettings">⚙ Ajustes</button>
+</header>
+
+<div class="toolbar">
+  <div class="row" id="tabs"></div>
+  <div class="row">
+    <span class="lbl">Tipo</span>
+    <div class="row" id="chips"></div>
+    <div class="phone" title="Opcional: número del cliente para abrir su chat directo">
+      <span>📱 Cliente</span>
+      <input id="phone" type="tel" placeholder="Ej. 987654321">
+      <button id="phoneClear" title="Borrar">×</button>
+    </div>
+    <label class="tg"><input type="checkbox" id="showInt"> Mostrar documentos internos</label>
+  </div>
+  <div class="status" id="status"></div>
+</div>
+
+<main id="main"></main>
+<footer>Portada Blanca Constructora &amp; Inmobiliaria · La puerta de ingreso a tu felicidad</footer>
+
+<div class="selbar" id="selbar">
+  <b id="selCount">0 seleccionados</b>
+  <button class="btn btn-wa" id="selSend">Enviar enlaces por WhatsApp</button>
+  <button class="btn btn-ghost" id="selCopy">Copiar enlaces</button>
+  <button class="btn btn-ghost" id="selClear">✕</button>
+</div>
+
+<!-- Vista previa -->
+<div class="modal" id="mPrev">
+  <div class="mbox">
+    <div class="mhead"><h3 id="pvTitle"></h3><button class="mclose" data-close>✕</button></div>
+    <div class="mframe"><iframe id="pvFrame" allow="autoplay" allowfullscreen></iframe></div>
+    <div class="mfoot" id="pvActs"></div>
+  </div>
+</div>
+
+<!-- Ajustes -->
+<div class="modal" id="mSet">
+  <div class="mbox" style="max-width:620px">
+    <div class="mhead"><h3>Ajustes</h3><button class="mclose" data-close>✕</button></div>
+    <div class="set">
+      <div>
+        <label>¿Dónde abrir WhatsApp?</label>
+        <div class="radio" id="waMode">
+          <button data-v="app">App de escritorio</button>
+          <button data-v="web">WhatsApp Web</button>
+        </div>
+      </div>
+      <div>
+        <label>Mensaje para enviar un archivo</label>
+        <textarea id="tplOne"></textarea>
+        <p class="h">Variables: <b>{nombre}</b> archivo · <b>{proyecto}</b> · <b>{enlace}</b></p>
+      </div>
+      <div>
+        <label>Mensaje para enviar varios archivos</label>
+        <textarea id="tplMany"></textarea>
+        <p class="h">Variables: <b>{proyecto}</b> · <b>{lista}</b> (nombre + enlace de cada archivo)</p>
+      </div>
+      <div>
+        <label>Clave de API de Google Drive (opcional)</label>
+        <input type="text" id="apiKey" placeholder="AIza…">
+        <p class="h">Sin clave, la página muestra los archivos guardados al crearla. Con clave, lee la carpeta de Drive en vivo (los archivos nuevos aparecen solos) y el botón "Copiar imagen" funciona siempre.</p>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button class="btn btn-ic" style="width:auto;padding:10px 16px" id="setReset">Restaurar mensajes</button>
+        <button class="btn btn-wa" style="background:var(--morado);padding:10px 18px" id="setSave">Guardar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ CONFIGURACIÓN ============ */
+const ROOT_FOLDER_ID = "1UQqwAxxV6x8xax6y_U3OrxT2P6mI3-2b"; // carpeta "PB X" en Drive (compartida con enlace)
+const DEFAULT_API_KEY = ""; // opcional: pega aquí la clave para que todos los asesores la tengan
+
+const PROJECTS = {
+  BDN:{name:"Condominio Brisas de Naylamp", short:"Brisas de Naylamp"},
+  PDM:{name:"Residencial Puerta del Mar",  short:"Puerta del Mar"},
+  SL: {name:"Residencial Santa Lucía",     short:"Santa Lucía"},
+  GEN:{name:"Portada Blanca",              short:"General"}
+};
+const CATS = {
+  fotos:"Fotos y renders", videos:"Videos", planos:"Planos",
+  ventas:"Ventas y contratos", docs:"Documentos legales y técnicos"
+};
+const DEFAULT_TPL_ONE  = "Hola 👋 Te comparto *{nombre}* de *{proyecto}*:\n{enlace}\n\nCualquier consulta, aquí estoy para ayudarte.";
+const DEFAULT_TPL_MANY = "Hola 👋 Te comparto material de *{proyecto}*:\n\n{lista}\n\nCualquier consulta, aquí estoy para ayudarte.";
+
+/* ============ ARCHIVOS (copia del Drive al 05/12/2026) ============
+   [id, nombre, proyecto, categoría, tamaño en bytes, interno(1/0)] */
+const SNAPSHOT = [
+["1fLRGq0RCofaraPQrtVSJNiw7lvEe6xxu","Presentacion PB - PDM Y BDN.pptx","GEN","ventas",1047571094,0],
+["1ybsfApM0UEpxAI1O2-rozK3FxQucLV98","1 (23).png","GEN","fotos",1771650,0],
+// BDN · fotos y renders
+["1AcGvHJbhixu5_FWry6SoAow5SB1ZwKtG","R1-BRISAS-DE-NAYLAMP.jpg","BDN","fotos",1926517,0],
+["1wAiPopT5M_7ESmfX1idcgJpXG8zl3vey","R2-BRISAS-DE-NAYLAMP.jpg","BDN","fotos",1902042,0],
+["1GI99DNYGCB8rv5PgCFaKxSy5eQwtR2N2","R3-BRISAS-DE-NAYLAMP.jpg","BDN","fotos",1676061,0],
+["1uW0d_mD9OQb0nIbUXq03ssjNKDBUm3cj","V. AEREA (1).png","BDN","fotos",3909434,0],
+["1i1QjjrCbb-gWumdkboUEZJh7Mxk6n2jF","V. AEREA (2).png","BDN","fotos",3933167,0],
+["1nCRg7PgHKmLzKp8OtotKK-v3GgvPCTPj","V. AEREA (3).png","BDN","fotos",3954177,0],
+["191UaL__82FHc5-J09XFD85p5e0VE3e1K","V. AEREA (4).png","BDN","fotos",3954177,0],
+["15pczgxDkuMgc-yi64QFLgFviYB3Ws1GF","V. AEREA (5).png","BDN","fotos",3931591,0],
+["1CTIhiLpj0Tn0htygyZzVd69qjkp-d3Vm","PORTICO (1).jpg","BDN","fotos",2897017,0],
+["1qsWKy5sPf5ZtGiaJ7wVcxK9PjfG5JZEC","PORTICO (2).jpg","BDN","fotos",3227955,0],
+["11XSU7I0b31BLdOaDYD0Z_a6vChQ2pNsk","PORTICO (3).jpg","BDN","fotos",3235078,0],
+["1VGYLnR0zpYPWSKUgSgFxeeuR2WR4dIao","AREA SOCIAL (1).png","BDN","fotos",4385754,0],
+["1u-GAsGS92eHEwWAlqBDP6nh7OOQlCuBb","AREA SOCIAL (2).png","BDN","fotos",3722481,0],
+["1vuyVWO7WdYGnfyHhILsnvIsr4vM8oanl","AREA SOCIAL (3).png","BDN","fotos",3963222,0],
+["1ZVjdRMd0WgGO6JCME3bFOtOSQnD4f0X0","AREA SOCIAL (4).png","BDN","fotos",4345091,0],
+["1xVKDTXlgUM9K-UdI3nmFnr7fqHIQspx-","AREA SOCIAL (5).png","BDN","fotos",3358636,0],
+["17DtlADhLp1XVSyPd3UP3y0e84Zus-OG2","AREA SOCIAL (6).png","BDN","fotos",3466987,0],
+["1Guqh9io-nKWg-gZSAIc2GcXwB4dDmSFr","AREA SOCIAL (7).png","BDN","fotos",3302486,0],
+["1ZnHjtqcBkPHb2GwG0Zjiuy9lbmcIBBLi","AREA SOCIAL (10).png","BDN","fotos",3653339,0],
+["1Nc6SYhN1myyear3Qgt63L8BLIjnEMt3O","AREA SOCIAL (11).png","BDN","fotos",4379333,0],
+["1Xi6XJvuIOQBI8oK8mNfss7XHcE83zRvE","AREA SOCIAL (12).png","BDN","fotos",4257210,0],
+["1iaBuUNNkvb_Ej79_iBhUyvnKAv9vedPy","AREA SOCIAL (13).png","BDN","fotos",3742782,0],
+["1GHwW7MWHklspxPQgj42DhlMpdBVt-QqR","CASA1PISO.jpg","BDN","fotos",949622,0],
+["1fnEcLuVSZuWuD1ghAbNXfAyRJNkyvww-","CASA2PISOS.jpg","BDN","fotos",1047276,0],
+["1hl97gFUCVn9xzKYr_R7zJY74x0TdqQIW","VIVIENDA TIPO A.jpg","BDN","fotos",387267,0],
+["1LjiaxmtHhVW7gDq2M2-dttx5vs09-nKb","VIVIENDA TIPO B.jpg","BDN","fotos",778647,0],
+["1wP6lCRZtIO862UeC5zo2ebhFqGebZDpm","VIVIENDA-PROTOTIPO-UN-PISO.jpg","BDN","fotos",2326952,0],
+["1PuH9WomKRyWnkbPcCNj-rj5wKDcA9RZr","VIVIENDA-PROTOTIPO-DOS-PISOS.jpg","BDN","fotos",3851230,0],
+// BDN · videos
+["1GDrQiUjpbz3OUAWDtA7CFNi0F06DlcBg","V GENERAL BDN NOV.mp4","BDN","videos",83988436,0],
+["1Wus0mrgNo9oeL2W2F_mpTlLgDK6aPfiN","V ALEX BRISAS NOV-DIC.mp4","BDN","videos",195954341,0],
+["1P8u_-EZozdIcKZKKK5svRrvY6SVhMXRk","00 V ABEL II BDN OCT 2026.mp4","BDN","videos",75650436,0],
+["1p_DLWSJlvI4ksX8NawofAQ0KT6UW_SWu","AVANCES OCT 2026 BDN.mp4","BDN","videos",95617098,0],
+// BDN · planos
+["1ditpxi33LZmkPMDdj_uHNs6OgV1ObsUs","PLANO COMERCIAL BDN.pdf","BDN","planos",1632592,0],
+["1jSLT5vzpgVSHL4jqp6ZmEMjXxq-iXhuF","Plano BDN.jpg","BDN","planos",258692,0],
+// BDN · ventas
+["1HHDLwoCs2to1VXm3GqY_t_3ZJ4TIBbHr","FILE BRISAS DE NAYLAMP OCT 2026.pdf","BDN","ventas",14644281,0],
+["1_iZyCo2Ga4aGN2IMFo20Bp_AmnFHWhRy","FORMATO DE SEPARACION BDN.docx","BDN","ventas",780762,0],
+["1IUKX34yLhO5dJLom3FPuKBJ0G5ob0rOL","BDN 1 PRIVADO CV ACCIONES Y DERECHOS.docx","BDN","ventas",492083,0],
+["1awkK7Gf3Iz0z-Bap3OuNK1s0zkfP46jc","BDN 2 MINUTA CV. ACCIONES DERECHOS.docx","BDN","ventas",355436,0],
+["142CmzBHyQX35EwKEKyGKi9w8W1ar_CcL","AYUDA MEMORIA BDN - 2026.pdf","BDN","ventas",227935,1],
+["1aN7h7_Eio9yJXYZfMLeFgRLKqHrkxCaW","AYUDA MEMORIA CONTRATO BDN.pdf","BDN","ventas",158366,1],
+["1SurgRofgyecjKrPvWHTNTh35ghJLbvUT","CURSO ACCIONES Y DERECHOS.pdf","BDN","ventas",1024549,1],
+["1T4qZaK6--8cwcCkbkx6QbtkCEnfEVgyf","% ACCIONES Y DERECHOS BDN.xlsx","BDN","ventas",40267,1],
+// BDN · documentos
+["1gA2whmy0WqSM2DiPGKK0G1FMFzkI8Vwl","INSCRIPCION TERRENO BRISAS.pdf","BDN","docs",316851,0],
+["1DLR7UnAJNMygochCBKvBfpBxSUqwXfYN","ASIENTO INSCRIPCION TERRENO BRISAS.pdf","BDN","docs",104126,0],
+["1jNsBZxymsqdNsctZmTusOUsfhtzXK5dq","PARTIDA REGISTRAL - PB SAC.pdf","BDN","docs",2781760,0],
+["1M5KzCXwzlC0m3WiXQJczagR4t9wfKBoJ","ZONIFICACION Y VIAS - BDN.pdf","BDN","docs",1902776,0],
+["1hppX6HkHFgHg_4LiSYgx-cwj2iOQEW7I","AGUA Y DESAGUE BDN.pdf","BDN","docs",689653,0],
+["1zY2OcyN13IZpfMsVcFwWbQJHAtTsQlmu","SISTEMA DE AGUA POTABLE-PLANTA.pdf","BDN","docs",292736,0],
+["1Im7kjG7o7a3Kl97XNqp_s1Bnkvgm31rv","ESTUDIO PARA POZO TUBULAR BDN.pdf","BDN","docs",2156712,0],
+["1TE1V9ar1gCfStSOBSYfUQ5L0vC5EFy6g","ESTUDIO DE SUELOS - FILE BDN.pdf","BDN","docs",556382,0],
+["1mkMQUSt4LgFGoAR8lDJV0wfKpi9aW5Uh","MEMORIA VEREDAS Y TROCHAS BDN.pdf","BDN","docs",494230,0],
+["1AcX89Ufu-KjYioJsiJEVVpjBYnJ2Y72s","BERMA, VEREDAS, VIAS BDN.pptx","BDN","docs",225544,0],
+["1ihG_fEmcjs2QVMTSKXISr8CLKOqPXko0","SOLICITUD DE SERVICIO NUEVO ENSA.pdf","BDN","docs",109261,0],
+["16SWEC3tUWuaCTJuxImbVvFF85U8roC9f","SOLICITUD DE SERVICIO NUEVO ENSA.jpeg","BDN","docs",114613,0],
+["18_1EdHaEAoVBpzgyMqo6F0ErqZ3hNogG","ATENCION ENSA.jpg","BDN","docs",84967,0],
+// PDM · fotos
+["1kWzTQJhm3wnFvLnQaarsUy0QTL9MYkjt","Pdm.jpeg","PDM","fotos",549971,0],
+["1FeWRfExqX5QNQQQ7xua2rjYyq_wUyhde","1X1-LETRERO-PDM.png","PDM","fotos",821844,0],
+["1BM-h3str_47EpY8PDny3tZvt-peyTUUc","1 (1).png","PDM","fotos",2416837,0],
+["1N7iuoSIldGc6kINVpOrY9s9rTXRiOf1b","1 (2).jpeg","PDM","fotos",242894,0],
+// PDM · videos
+["1uK99f1J-y8PpSx_wHIxYmkk39Z0jnN6M","[modificado] avances de obras.mp4","PDM","videos",69980601,0],
+["13h9m2q506x6GE5Ter6Bw6guWXHY6mOwa","V DALLANY LLUVIAS NOV 2026.mp4","PDM","videos",83219841,0],
+["107z8AyWn2zhNU7zGZJDw5Slx1k8WDvYD","[WHATSAPP] V ABEL ESTAFADOR NOV.mp4","PDM","videos",84014061,0],
+["1RZe-lr4JcF2LA_17QshW8uyYOam2-kgP","V MODIFICADO LENTES META SIN CAMPAÑA 100K.mp4","PDM","videos",444518206,0],
+// PDM · planos
+["1MmWQUsAEDvKOVet82DGlZN3CLRGVwkjr","PLANO PDM FULL.pdf","PDM","planos",2998265,0],
+["1ScUr5aBzv3Oa4h2zS-gca6Vq6kpDQimJ","1ETAPA - PDM.png","PDM","planos",508472,0],
+["1OzKXVWGm34hRLKwCL5RDfTXGOcS6cJpt","2 ETAPA - PDM.png","PDM","planos",438311,0],
+["188zhZ0qiNejN7rePsS3xYG9l-IDe5skQ","PLANO TRAZADO.pdf","PDM","planos",2133102,0],
+// PDM · ventas
+["1VTh4ed9e9Un80XTIY36gS-M6Vvo3Dw1u","FILE PUERTA DEL MAR OCT 2026.pdf","PDM","ventas",37727821,0],
+["1HA9Hw9iOaVMIa1KZFewfrtdbUQehYpHW","PDM 1- CONTRATO DE COMPRAVENTA DE BIEN FUTURO.docx","PDM","ventas",748800,0],
+["1oTXQxkUOMFxBc0GLI_G9enpEpf8bd-ba","AYUDA MEMORIA PDM.docx","PDM","ventas",334393,1],
+["1ZnYNlAEse98j_7btLBQJ-RBFBaMz1XqU","CONDICIONES DE FINANCIAMIENTO.docx","PDM","ventas",17636,1],
+// PDM · documentos
+["1hVTbW8iwS-WWndJeT2trzIWWE7RQvxkZ","LICENCIA DE HABILITACION URBANA.pdf","PDM","docs",3123043,0],
+["1R3h66O_QHHlprau3DCfJyim2wi-Pehmv","PARTIDA 11469105 PDM.pdf","PDM","docs",666531,0],
+["1huPfRV5bC3skLMiErZqqRtbiH6XnBZ_8","PARÁMETROS URBANÍSTICOS PIMENTEL.pdf","PDM","docs",2705229,0],
+["1_LVIdjiFMSJJoWdWpTAGubk5nZ7kmq0X","CERTIFICADO ZONIFICACION Y VIAS.pdf","PDM","docs",838851,0],
+["1vCpzOvUB9TYJRCS8wcvOXqu1eNt9noHn","FACTIBILIDAD EPSEL PDM.pdf","PDM","docs",2810283,0],
+["1vVL9OH0AlpILXlO0D7JfZzmEdUAnrnTY","CERTIFICADO FACTIBILIDAD EPSEL.pdf","PDM","docs",2451843,0],
+["1wS_9J9WBk4TqhKNMjpxtDrEST60Lkf2e","RESOLUCION 289 - EXP SANITARIO EPSEL PDM.pdf","PDM","docs",2425670,0],
+["1wce2XcR2JnL4g03POzqgjJU8WqIOXUVP","FACTIBILIDAD ELECTRICA.pdf","PDM","docs",176492,0],
+["12vBHNTN_83u0D1o1FLs9vjYoo0qu8zGv","APROBACION EXPEDIENTE ELECTRICAS.pdf","PDM","docs",616761,0],
+["1tAcyny0gaNBalv0bWdwDn7EDpOunD_lN","RESOLUCIÓN ENSA - ENERGIA ELECTRICA RPDM.pdf","PDM","docs",580358,0],
+["1pEG0bpVMhdCIN9QUVv7AMQzoA5k1Ys7m","RESOLUCIÓN ENSA - ALUMBRADO PUBLICO RPDM.pdf","PDM","docs",573921,0],
+["1TNXnUDdux9aps09Z9IZuTxrOIIzIy-Bv","ESTUDIO DE SUELOS.pdf","PDM","docs",4541714,0],
+["1BwGNIKOeY75hvkMDt1zes9SR62rHvwtn","CERTIFICADO DE PUNTO GEODESICO.pdf","PDM","docs",607969,0],
+["1S76Hk_esYwu5OvjvxjKDb3JGAufWfhUh","FICHA PUNTO GEODESICO LAM 02105.pdf","PDM","docs",310344,0],
+["1rOUAFP4QTniwVVuCYIdNw4tU5pY03QaR","TESTIMONIO LILIA BRAVO.pdf","PDM","docs",4451451,1],
+["1feKHvn83TlQbJjrOfjQCBt_9eZyp8505","INSCRIPCION SUNARP - PODER.pdf","PDM","docs",3137417,1],
+["1uA1oacm2D73xHM5-3MDWPXHURUp0USf9","INSCRIPCION PODER LILIA BRAVO.pdf","PDM","docs",559552,1]
+];
+
+/* ============ ESTADO ============ */
+const LS = {
+  get(k,d){try{const v=localStorage.getItem("pbmc_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem("pbmc_"+k,JSON.stringify(v))}catch(e){}}
+};
+let files = [];
+let state = { project:"ALL", cat:"ALL", q:"", showInt:false, sel:new Set() };
+let cfg = {
+  waMode: LS.get("waMode","app"),
+  tplOne: LS.get("tplOne",DEFAULT_TPL_ONE),
+  tplMany: LS.get("tplMany",DEFAULT_TPL_MANY),
+  apiKey: LS.get("apiKey",DEFAULT_API_KEY)
+};
+
+/* ============ UTILIDADES ============ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ext = n => (n.split(".").pop()||"").toLowerCase();
+function kind(n){const e=ext(n);
+  if(["jpg","jpeg","png","webp","gif","heic"].includes(e))return"img";
+  if(["mp4","mov","avi","mkv","webm"].includes(e))return"vid";
+  if(e==="pdf")return"pdf"; if(["doc","docx"].includes(e))return"doc";
+  if(["xls","xlsx","csv"].includes(e))return"xls"; if(["ppt","pptx"].includes(e))return"ppt"; return"file";}
+function fmtSize(b){if(!b)return"";const u=["B","KB","MB","GB"];let i=0;b=+b;while(b>=1024&&i<3){b/=1024;i++}return(b>=10||i===0?Math.round(b):b.toFixed(1))+" "+u[i]}
+const viewUrl = id => `https://drive.google.com/file/d/${id}/view`;
+const prevUrl = id => `https://drive.google.com/file/d/${id}/preview`;
+const thumbUrl = (id,w=480) => `https://drive.google.com/thumbnail?id=${id}&sz=w${w}`;
+const dlUrl = id => `https://drive.google.com/uc?export=download&id=${id}`;
+function cleanName(n){return n.replace(/\.[^.]+$/,"").replace(/^\[[^\]]*\]\s*/,"").replace(/[_-]+/g," ").replace(/\s+/g," ").trim()}
+function toast(msg,err){const t=$("#toast");t.textContent=msg;t.className="toast show"+(err?" err":"");clearTimeout(t._t);t._t=setTimeout(()=>t.className="toast",err?4200:2400)}
+function fill(tpl,o){return tpl.replace(/\{(\w+)\}/g,(m,k)=>o[k]!==undefined?o[k]:m)}
+async function copyText(t){
+  try{await navigator.clipboard.writeText(t);return true}
+  catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();
+    const ok=document.execCommand("copy");a.remove();return ok}
+}
+function phoneDigits(){let d=($("#phone").value||"").replace(/\D/g,"");if(d.length===9)d="51"+d;return d}
+function openWhatsApp(text){
+  const p=phoneDigits(), t=encodeURIComponent(text);
+  const url = cfg.waMode==="web"
+    ? `https://web.whatsapp.com/send?${p?"phone="+p+"&":""}text=${t}`
+    : `whatsapp://send?${p?"phone="+p+"&":""}text=${t}`;
+  if(cfg.waMode==="web") window.open(url,"pb_whatsapp"); else window.location.href=url;
+}
+
+/* ============ CARGA DE DATOS ============ */
+function fromSnapshot(){
+  return SNAPSHOT.map(([id,name,project,cat,size,int])=>({id,name,project,cat,size,int:!!int,kind:kind(name)}));
+}
+function guessProject(path){const p=path.toUpperCase();
+  if(/NAYLAMP|BDN/.test(p))return"BDN"; if(/PUERTA|PDM/.test(p))return"PDM";
+  if(/SANTA\s*LUC|\bSL\b/.test(p))return"SL"; return"GEN";}
+function guessCat(name,path,k){const s=(path+" "+name).toUpperCase();
+  if(k==="vid")return"videos";
+  if(/PLANO/.test(s))return"planos";
+  if(/CONTRATO|MINUTA|FORMATO|SEPARACI|FILE |PRESENTACI|AYUDA MEMORIA|CURSO|FINANCIAMIENTO|ACCIONES Y DERECHOS\.XLS|% ACCIONES/.test(s))return"ventas";
+  if(k==="img"&&!/ENSA|SOLICITUD|ATENCI/.test(s))return"fotos";
+  return"docs";}
+function guessInt(name,path){return /AYUDA MEMORIA|CURSO|% ACCIONES|CONDICIONES DE FINANCIAMIENTO|EXTRANJERO|INTERNO/i.test(path+" "+name)}
+
+async function listFolder(id,key){
+  let out=[],token="";
+  do{
+    const q=encodeURIComponent(`'${id}' in parents and trashed=false`);
+    const r=await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&key=${key}&pageSize=1000&fields=nextPageToken,files(id,name,mimeType,size)${token?"&pageToken="+token:""}`);
+    if(!r.ok)throw new Error("Drive respondió "+r.status);
+    const j=await r.json();out=out.concat(j.files||[]);token=j.nextPageToken||"";
+  }while(token);
+  return out;
+}
+async function loadLive(key){
+  const result=[], seen=new Set();
+  async function walk(id,path,depth){
+    if(depth>6)return;
+    const items=await listFolder(id,key);
+    const sub=[];
+    for(const f of items){
+      if(f.mimeType==="application/vnd.google-apps.folder"){sub.push(walk(f.id,path+" / "+f.name,depth+1));continue}
+      if(f.mimeType.startsWith("application/vnd.google-apps"))continue;
+      const k=kind(f.name), dupKey=f.name+"|"+f.size;
+      if(seen.has(dupKey))continue; seen.add(dupKey);
+      result.push({id:f.id,name:f.name,size:+f.size||0,kind:k,project:guessProject(path+" "+f.name),cat:guessCat(f.name,path,k),int:guessInt(f.name,path)});
+    }
+    await Promise.all(sub);
+  }
+  await walk(ROOT_FOLDER_ID,"",0);
+  return result;
+}
+async function load(force){
+  const st=$("#status");
+  if(cfg.apiKey){
+    if(!force){const c=LS.get("cache",null);if(c&&Date.now()-c.t<10*60*1000){files=c.files;st.textContent=`${files.length} archivos · conectado a Drive (en vivo)`;render();return}}
+    st.textContent="Leyendo la carpeta de Drive…";
+    try{files=await loadLive(cfg.apiKey);LS.set("cache",{t:Date.now(),files});
+      st.textContent=`${files.length} archivos · conectado a Drive (en vivo) · actualizado ${new Date().toLocaleTimeString("es-PE",{hour:"2-digit",minute:"2-digit"})}`;
+      if(force)toast("Lista actualizada desde Drive");
+    }catch(e){files=fromSnapshot();st.textContent=`No se pudo leer Drive (${e.message}). Mostrando la copia guardada.`;toast("No se pudo conectar con Drive: revisa la clave en Ajustes",true)}
+  }else{
+    files=fromSnapshot();
+    st.textContent=`${files.length} archivos · copia del Drive al 05/12/2026 · para ver archivos nuevos automáticamente, agrega la clave de API en Ajustes`;
+    if(force)toast("Sin clave de API: se muestra la copia guardada");
+  }
+  render();
+}
+
+/* ============ RENDER ============ */
+function visible(){
+  const q=state.q.trim().toLowerCase();
+  return files.filter(f=>(state.project==="ALL"||f.project===state.project)
+    &&(state.cat==="ALL"||f.cat===state.cat)
+    &&(state.showInt||!f.int)
+    &&(!q||f.name.toLowerCase().includes(q)||CATS[f.cat].toLowerCase().includes(q)));
+}
+function renderTabs(){
+  const base=files.filter(f=>state.showInt||!f.int);
+  const keys=["ALL",...Object.keys(PROJECTS).filter(k=>base.some(f=>f.project===k))];
+  $("#tabs").innerHTML=keys.map(k=>{const n=k==="ALL"?base.length:base.filter(f=>f.project===k).length;
+    return`<button class="tab ${state.project===k?"on":""}" data-p="${k}">${k==="ALL"?"Todos":PROJECTS[k].short} <span style="opacity:.6;font-weight:500">${n}</span></button>`}).join("");
+  const inProj=base.filter(f=>state.project==="ALL"||f.project===state.project);
+  $("#chips").innerHTML=["ALL",...Object.keys(CATS)].filter(k=>k==="ALL"||inProj.some(f=>f.cat===k)).map(k=>{
+    const n=k==="ALL"?inProj.length:inProj.filter(f=>f.cat===k).length;
+    return`<button class="chip ${state.cat===k?"on":""}" data-c="${k}">${k==="ALL"?"Todo":CATS[k]}<span class="n">${n}</span></button>`}).join("");
+}
+const IC={
+  wa:'<svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>',
+  link:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>',
+  img:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16V5a1 1 0 0 1 1-1h11"/></svg>',
+  dl:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>',
+  ok:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5"><path d="m5 12 5 5 9-10"/></svg>'
+};
+function card(f){
+  const sel=state.sel.has(f.id);
+  const label={pdf:"PDF",doc:"WORD",xls:"EXCEL",ppt:"PPT",file:"ARCHIVO"}[f.kind];
+  const third = f.kind==="img"
+    ? `<button class="btn btn-ic" data-a="img" title="Copiar imagen (pegar con Ctrl+V en WhatsApp)">${IC.img}</button>`
+    : `<button class="btn btn-ic" data-a="dl" title="Descargar">${IC.dl}</button>`;
+  const fourth = f.kind==="img"
+    ? `<button class="btn btn-ic" data-a="dl" title="Descargar">${IC.dl}</button>`
+    : `<button class="btn btn-ic" data-a="link" title="Copiar enlace">${IC.link}</button>`;
+  return `<div class="card ${sel?"sel":""}" data-id="${f.id}">
+    <div class="thumb" data-a="prev">
+      ${label?`<div class="ico"><span>${label}</span></div>`:""}
+      <img loading="lazy" src="${thumbUrl(f.id)}" alt="" onerror="this.remove()" style="position:relative">
+      ${f.kind==="vid"?`<div class="play"><div><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M7 4v16l13-8z"/></svg></div></div>`:""}
+      <div class="ck" data-a="sel" title="Seleccionar">${sel?IC.ok:""}</div>
+      ${f.int?`<div class="badge int">Interno</div>`:`<div class="badge">${PROJECTS[f.project].short}</div>`}
+    </div>
+    <div class="body">
+      <div><div class="name">${esc(cleanName(f.name))}</div>
+      <div class="meta">${CATS[f.cat]} · ${ext(f.name).toUpperCase()} ${f.size?"· "+fmtSize(f.size):""}</div></div>
+      <div class="acts">
+        <button class="btn btn-wa" data-a="wa" title="Enviar enlace por WhatsApp">${IC.wa} Enviar</button>
+        ${f.kind==="img"?`<button class="btn btn-ic" data-a="link" title="Copiar enlace">${IC.link}</button>`:""}
+        ${third}${fourth}
+      </div>
+    </div>
+  </div>`;
+}
+function render(){
+  renderTabs();
+  const list=visible();
+  if(!list.length){$("#main").innerHTML=`<div class="empty">No hay archivos con ese filtro.</div>`;updSel();return}
+  const order=Object.keys(CATS);
+  let html="";
+  for(const c of order){
+    const items=list.filter(f=>f.cat===c);
+    if(!items.length)continue;
+    html+=`<div class="sec-title">${CATS[c]} <span class="pill">${items.length}</span></div><div class="grid">${items.map(card).join("")}</div>`;
+  }
+  $("#main").innerHTML=html;
+  updSel();
+}
+function updSel(){
+  const n=state.sel.size;
+  $("#selCount").textContent=n===1?"1 seleccionado":`${n} seleccionados`;
+  $("#selbar").classList.toggle("show",n>0);
+}
+
+/* ============ ACCIONES ============ */
+const byId=id=>files.find(f=>f.id===id);
+function msgOne(f){return fill(cfg.tplOne,{nombre:cleanName(f.name),proyecto:PROJECTS[f.project].name,enlace:viewUrl(f.id)})}
+function msgMany(list){
+  const projs=[...new Set(list.map(f=>f.project))];
+  const proyecto=projs.length===1?PROJECTS[projs[0]].name:"Portada Blanca";
+  const lista=list.map(f=>`▪️ ${cleanName(f.name)}\n${viewUrl(f.id)}`).join("\n\n");
+  return fill(cfg.tplMany,{proyecto,lista});
+}
+async function imageBlob(id){
+  const tries=[];
+  if(cfg.apiKey)tries.push(`https://www.googleapis.com/drive/v3/files/${id}?alt=media&key=${cfg.apiKey}`);
+  tries.push(`https://lh3.googleusercontent.com/d/${id}=w2400`);
+  tries.push(thumbUrl(id,2400));
+  for(const u of tries){
+    try{const r=await fetch(u,{mode:"cors"});if(!r.ok)continue;const b=await r.blob();if(b.type.startsWith("image/"))return b}catch(e){}
+  }
+  throw new Error("sin acceso");
+}
+async function toPng(blob){
+  if(blob.type==="image/png")return blob;
+  const bmp=await createImageBitmap(blob);
+  const c=document.createElement("canvas");c.width=bmp.width;c.height=bmp.height;
+  c.getContext("2d").drawImage(bmp,0,0);
+  return await new Promise(res=>c.toBlob(res,"image/png"));
+}
+async function copyImage(f){
+  if(!window.ClipboardItem||!navigator.clipboard?.write){toast("Este navegador no permite copiar imágenes. Usa Chrome o Edge.",true);return}
+  toast("Copiando imagen…");
+  try{
+    const png=imageBlob(f.id).then(toPng);
+    await navigator.clipboard.write([new ClipboardItem({"image/png":png})]);
+    toast("✅ Imagen copiada. Abre el chat en WhatsApp y pega con Ctrl+V");
+  }catch(e){
+    toast("No se pudo copiar la imagen. Usa Descargar y arrástrala al chat (o agrega la clave de API en Ajustes).",true);
+  }
+}
+async function act(a,f,el){
+  if(a==="wa"){openWhatsApp(msgOne(f))}
+  else if(a==="link"){if(await copyText(viewUrl(f.id)))toast("🔗 Enlace copiado")}
+  else if(a==="img"){copyImage(f)}
+  else if(a==="dl"){window.open(dlUrl(f.id),"_blank");toast("Descargando… luego arrástralo al chat de WhatsApp")}
+  else if(a==="prev"){openPreview(f)}
+  else if(a==="sel"){state.sel.has(f.id)?state.sel.delete(f.id):state.sel.add(f.id);
+    el.closest(".card").classList.toggle("sel");el.closest(".card").querySelector(".ck").innerHTML=state.sel.has(f.id)?IC.ok:"";updSel()}
+}
+function openPreview(f){
+  $("#pvTitle").textContent=cleanName(f.name);
+  $("#pvFrame").src=prevUrl(f.id);
+  $("#pvActs").innerHTML=`<button class="btn btn-wa" data-a="wa">${IC.wa} Enviar enlace por WhatsApp</button>
+    ${f.kind==="img"?`<button class="btn btn-ic" style="width:auto;padding:10px 14px" data-a="img">${IC.img} Copiar imagen</button>`:""}
+    <button class="btn btn-ic" style="width:auto;padding:10px 14px" data-a="link">${IC.link} Copiar enlace</button>
+    <button class="btn btn-ic" style="width:auto;padding:10px 14px" data-a="dl">${IC.dl} Descargar</button>
+    <a class="btn btn-ic" style="width:auto;padding:10px 14px;text-decoration:none;margin-left:auto" href="${viewUrl(f.id)}" target="_blank">Abrir en Drive ↗</a>`;
+  $("#pvActs").dataset.id=f.id;
+  $("#mPrev").classList.add("show");
+}
+function closeModals(){document.querySelectorAll(".modal").forEach(m=>m.classList.remove("show"));$("#pvFrame").src="about:blank"}
+
+/* ============ EVENTOS ============ */
+$("#main").addEventListener("click",e=>{
+  const b=e.target.closest("[data-a]");if(!b)return;
+  const c=b.closest(".card");if(!c)return;
+  const f=byId(c.dataset.id);if(f){e.stopPropagation();act(b.dataset.a,f,b)}
+});
+$("#pvActs").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const f=byId($("#pvActs").dataset.id);if(f)act(b.dataset.a,f,b)});
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;state.project=b.dataset.p;state.cat="ALL";render()});
+$("#chips").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;state.cat=b.dataset.c;render()});
+let qt;$("#q").addEventListener("input",e=>{clearTimeout(qt);qt=setTimeout(()=>{state.q=e.target.value;render()},150)});
+$("#showInt").addEventListener("change",e=>{state.showInt=e.target.checked;render()});
+$("#phone").value=LS.get("phone","");
+$("#phone").addEventListener("input",e=>LS.set("phone",e.target.value));
+$("#phoneClear").onclick=()=>{$("#phone").value="";LS.set("phone","")};
+$("#selSend").onclick=()=>{const l=[...state.sel].map(byId).filter(Boolean);if(l.length)openWhatsApp(msgMany(l))};
+$("#selCopy").onclick=async()=>{const l=[...state.sel].map(byId).filter(Boolean);if(await copyText(msgMany(l)))toast("🔗 Enlaces copiados")};
+$("#selClear").onclick=()=>{state.sel.clear();render()};
+$("#btnRefresh").onclick=()=>load(true);
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeModals);
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)closeModals()}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModals()});
+
+function paintMode(){document.querySelectorAll("#waMode button").forEach(b=>b.classList.toggle("on",b.dataset.v===cfg.waMode))}
+$("#waMode").onclick=e=>{const b=e.target.closest("button");if(!b)return;cfg.waMode=b.dataset.v;paintMode()};
+$("#btnSettings").onclick=()=>{$("#tplOne").value=cfg.tplOne;$("#tplMany").value=cfg.tplMany;$("#apiKey").value=cfg.apiKey;paintMode();$("#mSet").classList.add("show")};
+$("#setReset").onclick=()=>{$("#tplOne").value=DEFAULT_TPL_ONE;$("#tplMany").value=DEFAULT_TPL_MANY};
+$("#setSave").onclick=()=>{
+  const keyChanged=$("#apiKey").value.trim()!==cfg.apiKey;
+  cfg.tplOne=$("#tplOne").value||DEFAULT_TPL_ONE;cfg.tplMany=$("#tplMany").value||DEFAULT_TPL_MANY;cfg.apiKey=$("#apiKey").value.trim();
+  LS.set("waMode",cfg.waMode);LS.set("tplOne",cfg.tplOne);LS.set("tplMany",cfg.tplMany);LS.set("apiKey",cfg.apiKey);
+  closeModals();toast("Ajustes guardados");if(keyChanged){LS.set("cache",null);load(true)}
+};
+
+load(false);
+</script>
+</body>
+</html>
